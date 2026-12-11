@@ -15,6 +15,9 @@ class UbuntuOpenId(OpenIdAuth[ResponseT_co]):
     LEGACY_ID_KEYS = ("nickname",)
     MUTABLE_ID_KEYS = ("nickname",)
     URL = "https://login.ubuntu.com"
+    # Ubuntu One asserts identities under its own host, so a delegated
+    # identifier outside it is refused instead of being stored as the UID.
+    IDENTITY_URL_PREFIXES = ("https://login.ubuntu.com/",)
 
     def get_user_id(self, details, response):
         """
